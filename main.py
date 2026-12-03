@@ -1,8 +1,8 @@
 import bitap
+import sys
 
 pfile = "pokemon.txt"
-DIFFERENCE_MARGIN = 4
-matches = []
+DIFFERENCE_MARGIN = 3
 # put anything close here
 
 
@@ -23,9 +23,9 @@ def txttostring(path) -> str:
 
 def iterative_bitap(string: str, substring: str):
 
-    margin = len(substring) - 3
+    margin = len(substring) - DIFFERENCE_MARGIN
     current_allowed_error = 0
-    
+
     match = None
     while current_allowed_error <= margin:
         print("Attempting at allowed error: " + str(current_allowed_error))
@@ -42,23 +42,68 @@ def main():
     # num = 1<<5
     # bitap.printb(num)
     
-    input = "Example"
-    matching = "Hi Im taking an example and people do this thing "
 
     superstring = txttostring(pfile)
 
-    #bitap.bitap("abdabababc", "ababc", DIFFERENCE_MARGIN)
-    #matches = bitap.bitap(matching, input, DIFFERENCE_MARGIN)
-    matches = iterative_bitap(superstring, "pikaaaaaaa")
+    while True:
+        loop(superstring)
 
+def loop(superstring):
+
+    print("Enter your first name below!")
+    name = input()
+    match(name):
+        case "quit" | "q" | "Quit" | "quit" | "n" | "N" | "No" | "Q" | "no":
+            quit()
+        case _:
+            pass
+
+    print(name + ", huh. That's a weird one.")
+    print("Let's see which 'mon your name is closest to.")
+
+
+    match = iterative_bitap(superstring, name)
+
+    if match == None:
+        print("Aw bummer! Your name isn't close enough to any pokemon.")
+        return
+
+    def search(position: int):
+        viewer = position
+        stopping = ""
+        while stopping != "-":
+            viewer -= 1
+            stopping = superstring[viewer]
+
+        start = viewer + 1
+        length_counter = 0
+        stopper = ""
+
+        sim = ""
+
+        while True: 
+            #print(stopper)
+            if stopper != "-" and start + length_counter <= len(superstring) - 2:
+                stopper = superstring[start + length_counter]
+                length_counter += 1
+            else:
+                for i in range(start, start + length_counter - 1):
+                    sim += superstring[i]
+                break
+        
+
+        sim = sim.capitalize()
+        return sim
+
+    match = search(match)
     # print out nice stuff here
     # go backwards until hyphen
     # new string to go forwards until end or hyphen
     # capitalize and return this
     
 
-    print(matches)
-
+    print("Wow! Our marvelous machine has determined that your name is closest to " + str(match) + ", " + name + "!")
+    return
 
 
 if __name__ == '__main__':
