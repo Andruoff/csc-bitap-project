@@ -1,4 +1,7 @@
+from collections import defaultdict
 EXTRA_SPACE = 0
+
+
 
 def printb(input):
     print(f"{input:b}")
@@ -47,8 +50,8 @@ def bitap(string: str, substring: str, margin: int) -> list:
 
         return mask
 
-    masks = {}
-    small_masks = {}
+    small_masks = defaultdict(lambda: ~0)
+    
 
     ## in the search term
     ## make a mask for each character it has
@@ -66,76 +69,39 @@ def bitap(string: str, substring: str, margin: int) -> list:
         # printb(new_mask)
         # printb((1 << (len(substring))) - 1)
 
-        newer_mask = 0
 
         ## BUG tape is being fed in the wrong way
 
-        for char in str():
-            pass
 
 
         new_mask = new_mask & (1 << (len(substring))) - 1
 
         
-        # printb(new_mask)
         small_masks[char] = new_mask
 
 
 
-    ## then make an all 1s mask equal to the length of the substring, but longer by the amount of extra characters allowed
-    default_bits = (1<<(len(substring) + EXTRA_SPACE)) - 1
-    print("Default bits")
-    printb(default_bits)
+    R = [~1 for m in range(margin + 1)]
+    match_bit = 1 << len(substring)
 
-    ## use AND on default_bits to trim chaff
-    
-    def trim(input):
-        #print("trim time!")
-        #printb(input)
-        trimmed = input & default_bits
-        #printb(trimmed)
-        return trimmed
+    for i, char in enumerate(string):
+        char_mask = small_masks[char]
+        prev_R = R[0]
 
+        # Update exact match state (0 errors)
+        R[0] = (R[0] | char_mask) << 1
 
-    print("Small masks")
-    for key in small_masks:
-        print(key)
-        printb(small_masks[key])
+        # Update fuzzy states (1 to max_errors substitutions)
+        for d in range(1, margin + 1):
+            temp = R[d]
+            # A prefix matches with d errors if:
+            # 1. It matched with d errors and the current char matches: (R[d] | char_mask) << 1
+            # 2. It matched with d-1 errors and we substitute the current char: prev_R << 1
+            R[d] = ((R[d] | char_mask) & prev_R) << 1
+            prev_R = temp
 
-    testing_number = default_bits
-    
-    spot = -1
-    for char in string:
-        spot += 1
+        # Check if the full pattern has matched within the allowed error budget
+        if (R[margin] & match_bit) == 0:
+            return i - len(substring) + 1
 
-        if char in small_masks:
-            
-            testing_number = testing_number << 1
-            testing_number = trim(testing_number)
-            # so this part works, shifts over by one and kills the leftmost number
-
-            #print(char + " is next")
-            #printb(testing_number)
-            #printb(small_masks[char])
-            testing_number = testing_number | small_masks[char]
-            #printb(testing_number)
-            # testing_number = testing_number & small_masks[char]
-            
-            if testing_number < (1<<(len(substring) - 1)):
-                findings[spot] = "HERE"
-                pass
-
-        else:
-
-            #print(char + " is not in the list")
-            testing_number = testing_number | default_bits
-            #printb(testing_number)
-        
-        #printb(testing_number)
-    
-
-    print("The goal:")
-    printb(1<<(len(substring)))
-
-    print(findings)
-    return findings
+    return
