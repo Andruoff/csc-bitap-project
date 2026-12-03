@@ -1564,46 +1564,6 @@ Hakamo-o
 
 Kommo-o 
 
-Alolan 
-
-Rattata 
-
-Alolan 
-
-Raticate 
-
-Alolan Raichu 
-
-Alolan Sandshrew 
-
-Alolan Sandslash 
-
-Alolan Vulpix 
-
-Alolan Ninetales 
-
-Alolan Diglett 
-
-Alolan Dugtrio 
-
-Alolan Meowth 
-
-Alolan Persian 
-
-Alolan Geodude 
-
-Alolan Graveler 
-
-Alolan Golem 
-
-Alolan Grimer 
-
-Alolan Muk 
-
-Alolan Exeggutor 
-
-Alolan Marowak 
-
 Tapu Koko 
 
 Tapu Lele 
@@ -1758,47 +1718,17 @@ Morgrem
 
 Grimmsnarl 
 
-Galarian Zigzagoon 
-
-Galarian Linoone 
-
 Obstagoon 
 
-Galarian Meowth 
-
-Perrserker Galarian 
-
-Galarian Rapidash
-
-Galarian Slowpoke
-
-Galarian Slowbro
-
-Galarian Slowking
-
-Galarian Corsola
+Perrserker 
 
 Cursola
 
-Galarian Farfetch’d
-
 Sirfetch'd
-
-Galarian Weezing
-
-Galarian Mr. Mime
 
 Mr. Rime
 
-Galarian Darumaka
-
-Galarian Darmanitan
-
-Galarian Yamask
-
 Runerigus
-
-Galarian Stunfisk
 
 Milcery
 
@@ -1860,10 +1790,4 @@ Glastrier
 
 Spectrier
 
-Calyrex
-
-Galarian Articuno
-
-Galarian Zapdos
-
-Galarian Moltres
+Calyrexy
